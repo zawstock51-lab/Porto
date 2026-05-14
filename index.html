@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rudi Sulaeman — Graphic Designer</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --cream: #F7F4EE;
+      --ink: #1A1714;
+      --ink-soft: #5A5652;
+      --accent: #C8472A;
+      --accent-light: #F2E8E5;
+      --border: #D8D3CB;
+      --white: #FFFFFF;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--cream);
+      color: var(--ink);
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 300;
+      overflow-x: hidden;
+    }
+
+    /* NAV */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      background: rgba(247,244,238,0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 0 5vw;
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .nav-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 18px;
+      color: var(--ink);
+      text-decoration: none;
+    }
+
+    .nav-links { display: flex; gap: 36px; list-style: none; }
+    .nav-links a {
+      font-size: 13px;
+      font-weight: 400;
+      color: var(--ink-soft);
+      text-decoration: none;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--accent); }
+
+    /* HERO */
+    .hero {
+      min-height: 100vh;
+      padding: 120px 5vw 80px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      gap: 60px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .hero-left { animation: fadeUp 0.9s ease both; }
+
+    .hero-tag {
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 24px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .hero-tag::before {
+      content: '';
+      display: block;
+      width: 28px;
+      height: 1px;
+      background: var(--accent);
+    }
+
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(42px, 6vw, 80px);
+      font-weight: 700;
+      line-height: 1.08;
+      letter-spacing: -1px;
+      margin-bottom: 28px;
+    }
+    .hero h1 em { font-style: italic; color: var(--accent); }
+
+    .hero-desc {
+      font-size: 15px;
+      line-height: 1.8;
+      color: var(--ink-soft);
+      max-width: 420px;
+      margin-bottom: 40px;
+    }
+
+    .btn-row { display: flex; gap: 14px; flex-wrap: wrap; }
+
+    .btn-primary {
+      padding: 14px 32px;
+      background: var(--ink);
+      color: var(--white);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: 0.5px;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.15s;
+    }
+    .btn-primary:hover { background: var(--accent); transform: translateY(-2px); }
+
+    .btn-outline {
+      padding: 14px 32px;
+      background: transparent;
+      color: var(--ink);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: 0.5px;
+      text-decoration: none;
+      border: 1px solid var(--border);
+      cursor: pointer;
+      transition: border-color 0.2s, transform 0.15s;
+    }
+    .btn-outline:hover { border-color: var(--ink); transform: translateY(-2px); }
+
+    .hero-right {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      animation: fadeUp 0.9s 0.2s ease both;
+    }
+
+    .hero-card {
+      width: 100%;
+      max-width: 380px;
+      aspect-ratio: 3/4;
+      background: var(--white);
+      border: 1px solid var(--border);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-card-bg {
+      position: absolute;
+      inset: 0;
+      background: repeating-linear-gradient(
+        45deg, transparent, transparent 18px,
+        rgba(200,71,42,0.04) 18px, rgba(200,71,42,0.04) 19px
+      );
+    }
+
+    .hero-card-inner {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 20px;
+      padding: 40px;
+    }
+
+    .avatar-ring {
+      width: 120px; height: 120px;
+      border-radius: 50%;
+      border: 2px solid var(--accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--accent-light);
+    }
+
+    .avatar-initials {
+      font-family: 'Playfair Display', serif;
+      font-size: 36px;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    .hero-card-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 22px;
+      font-weight: 700;
+      text-align: center;
+    }
+
+    .hero-card-role {
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--ink-soft);
+    }
+
+    .hero-card-divider { width: 40px; height: 1px; background: var(--accent); }
+
+    .hero-card-stats { display: flex; gap: 32px; }
+    .stat-item { text-align: center; }
+    .stat-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 26px;
+      font-weight: 700;
+      color: var(--accent);
+      display: block;
+    }
+    .stat-lbl { font-size: 11px; color: var(--ink-soft); }
+
+    /* ABOUT */
+    .about {
+      padding: 100px 5vw;
+      display: grid;
+      grid-template-columns: 1fr 2fr;
+      gap: 80px;
+      align-items: start;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-label {
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 16px;
+    }
+
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(28px, 3.5vw, 44px);
+      font-weight: 700;
+      line-height: 1.15;
+      letter-spacing: -0.5px;
+    }
+
+    .about-text {
+      font-size: 15px;
+      line-height: 1.9;
+      color: var(--ink-soft);
+      margin-bottom: 20px;
+    }
+
+    .skills-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 36px;
+    }
+
+    .skill-item {
+      padding: 16px 20px;
+      background: var(--white);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+    .skill-item:hover { border-color: var(--accent); transform: translateX(4px); }
+
+    .skill-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); flex-shrink: 0; }
+    .skill-name { font-size: 13px; font-weight: 500; }
+
+    /* PORTFOLIO */
+    .portfolio {
+      padding: 100px 5vw;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .portfolio-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-bottom: 56px;
+    }
+
+    .portfolio-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .project-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      overflow: hidden;
+      cursor: pointer;
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+    .project-card:hover { transform: translateY(-6px); box-shadow: 0 20px 40px rgba(26,23,20,0.1); }
+
+    .project-thumb {
+      aspect-ratio: 4/3;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Playfair Display', serif;
+      font-size: 48px;
+      font-weight: 700;
+      letter-spacing: -2px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .project-thumb::after {
+      content: 'Lihat →';
+      position: absolute;
+      inset: 0;
+      background: rgba(200,71,42,0.92);
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: 1px;
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+    .project-card:hover .project-thumb::after { opacity: 1; }
+
+    .project-info { padding: 20px 24px; }
+    .project-cat {
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+    .project-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 17px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+    .project-desc { font-size: 13px; color: var(--ink-soft); line-height: 1.6; }
+
+    /* CONTACT */
+    .contact {
+      padding: 100px 5vw;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: start;
+    }
+
+    .contact-form { display: flex; flex-direction: column; gap: 16px; }
+    .form-group { display: flex; flex-direction: column; gap: 6px; }
+    .form-label {
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      color: var(--ink-soft);
+    }
+
+    .form-input, .form-textarea {
+      padding: 14px 16px;
+      background: var(--white);
+      border: 1px solid var(--border);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 14px;
+      color: var(--ink);
+      outline: none;
+      transition: border-color 0.2s;
+    }
+    .form-input:focus, .form-textarea:focus { border-color: var(--accent); }
+    .form-textarea { resize: vertical; min-height: 120px; }
+
+    .contact-info { display: flex; flex-direction: column; gap: 28px; }
+    .contact-item { display: flex; flex-direction: column; gap: 4px; }
+    .contact-item-label {
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+    .contact-item-value { font-size: 15px; color: var(--ink); }
+
+    /* FOOTER */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 5vw;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .footer-copy { font-size: 13px; color: var(--ink-soft); }
+    .footer-socials { display: flex; gap: 20px; }
+    .footer-socials a {
+      font-size: 13px;
+      color: var(--ink-soft);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .footer-socials a:hover { color: var(--accent); }
+
+    /* ANIMATIONS */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    /* RESPONSIVE */
+    @media (max-width: 768px) {
+      .hero { grid-template-columns: 1fr; padding-top: 100px; }
+      .hero-right { display: none; }
+      .about { grid-template-columns: 1fr; gap: 40px; }
+      .portfolio-grid { grid-template-columns: 1fr; }
+      .contact { grid-template-columns: 1fr; gap: 48px; }
+      .nav-links { display: none; }
+      .portfolio-header { flex-direction: column; align-items: flex-start; gap: 16px; }
+      footer { flex-direction: column; gap: 12px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">Rudi Sulaeman</a>
+  <ul class="nav-links">
+    <li><a href="#about">Tentang</a></li>
+    <li><a href="#portfolio">Portofolio</a></li>
+    <li><a href="#contact">Kontak</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left">
+    <div class="hero-tag">Graphic Designer</div>
+    <h1>Desain yang <em>berbicara</em> lebih dari kata-kata</h1>
+    <p class="hero-desc">
+      Halo, saya Rudi Sulaeman — seorang Graphic Designer yang menciptakan visual
+      yang kuat, bermakna, dan tak terlupakan. Dari branding hingga ilustrasi,
+      setiap piksel punya tujuan.
+    </p>
+    <div class="btn-row">
+      <a href="#portfolio" class="btn-primary">Lihat Karya Saya</a>
+      <a href="#contact" class="btn-outline">Hubungi Saya</a>
+    </div>
+  </div>
+
+  <div class="hero-right">
+    <div class="hero-card">
+      <div class="hero-card-bg"></div>
+      <div class="hero-card-inner">
+        <div class="avatar-ring">
+          <span class="avatar-initials">RS</span>
+        </div>
+        <div class="hero-card-name">Rudi Sulaeman</div>
+        <div class="hero-card-role">Graphic Designer</div>
+        <div class="hero-card-divider"></div>
+        <div class="hero-card-stats">
+          <div class="stat-item">
+            <span class="stat-num">4+</span>
+            <span class="stat-lbl">Tahun</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-num">60+</span>
+            <span class="stat-lbl">Proyek</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-num">30+</span>
+            <span class="stat-lbl">Klien</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="reveal">
+    <div class="section-label">Tentang Saya</div>
+    <h2 class="section-title">Kreativitas bertemu strategi</h2>
+  </div>
+  <div class="reveal">
+    <p class="about-text">
+      Saya adalah seorang Graphic Designer dengan pengalaman lebih dari 4 tahun
+      dalam menciptakan identitas visual yang kuat untuk berbagai brand dan bisnis.
+      Saya percaya bahwa desain yang baik bukan hanya soal estetika — tapi soal
+      komunikasi yang tepat sasaran.
+    </p>
+    <p class="about-text">
+      Dengan latar belakang seni dan teknologi, saya menggabungkan intuisi kreatif
+      dengan pendekatan strategis untuk menghasilkan karya yang tidak hanya indah,
+      tapi juga efektif.
+    </p>
+    <div class="skills-grid">
+      <div class="skill-item"><div class="skill-dot"></div><span class="skill-name">Brand Identity</span></div>
+      <div class="skill-item"><div class="skill-dot"></div><span class="skill-name">Ilustrasi Digital</span></div>
+      <div class="skill-item"><div class="skill-dot"></div><span class="skill-name">Desain Logo</span></div>
+      <div class="skill-item"><div class="skill-dot"></div><span class="skill-name">Tipografi</span></div>
+      <div class="skill-item"><div class="skill-dot"></div><span class="skill-name">UI / UX Design</span></div>
+      <div class="skill-item"><div class="skill-dot"></div><span class="skill-name">Packaging Design</span></div>
+      <div class="skill-item"><div class="skill-dot"></div><span class="skill-name">Social Media Kit</span></div>
+      <div class="skill-item"><div class="skill-dot"></div><span class="skill-name">Adobe Suite</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- PORTFOLIO -->
+<section class="portfolio" id="portfolio">
+  <div class="portfolio-header reveal">
+    <div>
+      <div class="section-label">Portofolio</div>
+      <h2 class="section-title">Karya pilihan</h2>
+    </div>
+  </div>
+
+  <div class="portfolio-grid">
+    <div class="project-card reveal">
+      <div class="project-thumb" style="background:#F2E8E5; color:#C8472A;">BR</div>
+      <div class="project-info">
+        <div class="project-cat">Branding</div>
+        <div class="project-name">Kopi Nusantara</div>
+        <div class="project-desc">Identitas visual lengkap untuk brand kopi lokal premium, dari logo hingga kemasan.</div>
+      </div>
+    </div>
+    <div class="project-card reveal">
+      <div class="project-thumb" style="background:#EEF3E5; color:#3B6D11;">IL</div>
+      <div class="project-info">
+        <div class="project-cat">Ilustrasi</div>
+        <div class="project-name">Batik Kontemporer</div>
+        <div class="project-desc">Seri ilustrasi digital reinterpretasi motif batik untuk kampanye budaya nasional.</div>
+      </div>
+    </div>
+    <div class="project-card reveal">
+      <div class="project-thumb" style="background:#E8EEF5; color:#185FA5;">UI</div>
+      <div class="project-info">
+        <div class="project-cat">UI Design</div>
+        <div class="project-name">Fintech App</div>
+        <div class="project-desc">Desain antarmuka aplikasi keuangan dengan pendekatan minimalis dan user-friendly.</div>
+      </div>
+    </div>
+    <div class="project-card reveal">
+      <div class="project-thumb" style="background:#F5EBE8; color:#993C1D;">PK</div>
+      <div class="project-info">
+        <div class="project-cat">Packaging</div>
+        <div class="project-name">Sambal Mama</div>
+        <div class="project-desc">Desain kemasan produk UMKM makanan dengan karakter kuat dan shelf appeal tinggi.</div>
+      </div>
+    </div>
+    <div class="project-card reveal">
+      <div class="project-thumb" style="background:#EEE8F5; color:#534AB7;">SM</div>
+      <div class="project-info">
+        <div class="project-cat">Social Media</div>
+        <div class="project-name">Fashion Week ID</div>
+        <div class="project-desc">Template dan konten visual media sosial untuk event fashion tahunan bergengsi.</div>
+      </div>
+    </div>
+    <div class="project-card reveal">
+      <div class="project-thumb" style="background:#F5F0E8; color:#854F0B;">LG</div>
+      <div class="project-info">
+        <div class="project-cat">Logo Design</div>
+        <div class="project-name">Studio Arsitek</div>
+        <div class="project-desc">Desain logo dan sistem identitas visual untuk firma arsitektur modern di Jakarta.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="reveal">
+    <div class="section-label">Kontak</div>
+    <h2 class="section-title">Mari berkolaborasi</h2>
+    <br>
+    <div class="contact-info">
+      <div class="contact-item">
+        <span class="contact-item-label">Email</span>
+        <span class="contact-item-value">rudi.sulaeman@email.com</span>
+      </div>
+      <div class="contact-item">
+        <span class="contact-item-label">Lokasi</span>
+        <span class="contact-item-value">Indonesia</span>
+      </div>
+      <div class="contact-item">
+        <span class="contact-item-label">Ketersediaan</span>
+        <span class="contact-item-value">Terbuka untuk proyek freelance</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="reveal">
+    <form class="contact-form" onsubmit="handleSubmit(event)">
+      <div class="form-group">
+        <label class="form-label">Nama</label>
+        <input class="form-input" type="text" placeholder="Nama lengkap kamu" required>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Email</label>
+        <input class="form-input" type="email" placeholder="email@kamu.com" required>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Pesan</label>
+        <textarea class="form-textarea" placeholder="Ceritakan proyek atau ideamu..." required></textarea>
+      </div>
+      <button type="submit" class="btn-primary" id="submit-btn">Kirim Pesan</button>
+      <div id="success-msg" style="display:none; font-size:13px; color:#3B6D11; padding:10px 0;">
+        Pesan terkirim! Saya akan segera membalas.
+      </div>
+    </form>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-copy">© 2026 Rudi Sulaeman. All rights reserved.</div>
+  <div class="footer-socials">
+    <a href="#">Instagram</a>
+    <a href="#">Behance</a>
+    <a href="#">LinkedIn</a>
+    <a href="#">Dribbble</a>
+  </div>
+</footer>
+
+<script>
+  // Scroll reveal
+  var reveals = document.querySelectorAll('.reveal');
+  var observer = new IntersectionObserver(function(entries) {
+    entries.forEach(function(entry) {
+      if (entry.isIntersecting) entry.target.classList.add('visible');
+    });
+  }, { threshold: 0.12 });
+  reveals.forEach(function(el) { observer.observe(el); });
+
+  // Stagger portfolio cards
+  document.querySelectorAll('.portfolio-grid .project-card').forEach(function(card, i) {
+    card.style.transitionDelay = (i * 0.08) + 's';
+  });
+
+  // Form submit
+  function handleSubmit(e) {
+    e.preventDefault();
+    var btn = document.getElementById('submit-btn');
+    btn.textContent = 'Mengirim...';
+    btn.style.opacity = '0.7';
+    setTimeout(function() {
+      btn.style.display = 'none';
+      document.getElementById('success-msg').style.display = 'block';
+    }, 1000);
+  }
+
+  // Nav highlight on scroll
+  var sections = document.querySelectorAll('section[id]');
+  window.addEventListener('scroll', function() {
+    var pos = window.scrollY + 80;
+    sections.forEach(function(sec) {
+      var top = sec.offsetTop, h = sec.offsetHeight;
+      var id = sec.getAttribute('id');
+      var link = document.querySelector('.nav-links a[href="#' + id + '"]');
+      if (link) {
+        if (pos >= top && pos < top + h) link.style.color = 'var(--accent)';
+        else link.style.color = '';
+      }
+    });
+  });
+</script>
+
+</body>
+</html>
+
